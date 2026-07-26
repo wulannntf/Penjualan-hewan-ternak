@@ -1,0 +1,82 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Data Pelanggan</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+
+      <div class="sidebar">
+        <h2>🐄 Peternakan</h2>
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/pelanggan" class="active">👤 Data Pelanggan</a>
+
+        <a href="/hewan">🐄 Data Hewan</a>
+
+        <a href="/penjualan">💰 Penjualan</a>
+
+        <a href="/">🚪 Logout</a>
+      </div>
+
+      <!-- Content -->
+
+      <div class="content">
+        <h1>Data Pelanggan</h1>
+
+        <a href="/pelanggan/tambah" class="btn">+ Tambah Pelanggan</a>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>No. HP</th>
+                <th width="180">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="p, status : ${listPelanggan}">
+                <td th:text="${status.count}"></td>
+
+                <td th:text="${p.nama}"></td>
+
+                <td th:text="${p.alamat}"></td>
+
+                <td th:text="${p.noHp}"></td>
+
+                <td>
+                  <div class="aksi-btn">
+                    <a class="btn btn-secondary"
+                      th:href="@{'/pelanggan/edit/' + ${p.id}}">
+                      Edit
+                    </a>
+
+                    <a class="btn btn-danger"
+                      th:href="@{'/pelanggan/hapus/' + ${p.id}}"
+                      onclick="return confirm('Yakin ingin menghapus data?');">
+                      Hapus
+                    </a>
+                    
+                  </div>
+                </td>
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(listPelanggan)}">
+                <td colspan="5">Belum ada data pelanggan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

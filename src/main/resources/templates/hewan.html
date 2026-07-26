@@ -1,0 +1,122 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Data Hewan</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+
+      <div class="sidebar">
+        <h2>🐄 Peternakan</h2>
+
+        <a href="/dashboard"> 🏠 Dashboard </a>
+
+        <a href="/pelanggan"> 👤 Data Pelanggan </a>
+
+        <a href="/hewan" class="active"> 🐄 Data Hewan </a>
+
+        <a href="/penjualan"> 💰 Penjualan </a>
+
+        <a href="/"> 🚪 Logout </a>
+      </div>
+
+      <!-- Content -->
+
+      <div class="content">
+        <h1>Data Hewan Ternak</h1>
+
+        <div class="toolbar">
+          <a href="/hewan/tambah" class="btn"> + Tambah Hewan </a>
+
+          <form method="get" action="/hewan" class="sort-form">
+            <label>Urutkan :</label>
+
+            <select name="sort" onchange="this.form.submit()">
+              <option value="">Default</option>
+
+              <option value="namaHewanAsc" th:selected="${sort=='namaHewanAsc'}">
+                Nama A-Z
+              </option>
+
+              <option value="namaHewanDesc" th:selected="${sort=='namahewanDesc'}">
+                Nama Z-A
+              </option>
+
+              <option value="hargaAsc" th:selected="${sort=='hargaAsc'}">
+                Harga Termurah
+              </option>
+
+              <option value="hargaDesc" th:selected="${sort=='hargaDesc'}">
+                Harga Termahal
+              </option>
+
+              <option value="stokAsc" th:selected="${sort=='stokAsc'}">
+                Stok Tersedikit
+              </option>
+
+              <option value="stokDesc" th:selected="${sort=='stokDesc'}">
+                Stok Terbanyak
+              </option>
+            </select>
+          </form>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Hewan</th>
+                <th>Jenis</th>
+                <th>Ras</th>
+                <th>Umur</th>
+                <th>Berat</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th width="180">Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr th:each="h, status : ${listHewan}">
+                <td th:text="${status.count}"></td>
+                <td th:text="${h.namaHewan}"></td>
+                <td th:text="${h.jenis}"></td>
+                <td th:text="${h.ras}"></td>
+                <td th:text="${h.umur} + ' Tahun'"></td>
+                <td th:text="${h.berat} + ' Kg'"></td>
+                <td th:text="'Rp ' + ${#numbers.formatDecimal(h.harga,0,'POINT',0,'COMMA')}"></td>
+                <td th:text="${h.stok}"></td>
+
+                <td>
+                  <div class="aksi-btn">
+                    <a class="btn btn-secondary"
+                      th:href="@{'/hewan/edit/' + ${h.id}}">
+                      Edit
+                    </a>
+
+                    <a class="btn btn-danger"
+                      th:href="@{'/hewan/hapus/' + ${h.id}}"
+                      onclick="return confirm('Yakin ingin menghapus data hewan?');">
+                      Hapus
+                    </a>
+                    
+                  </div>
+                </td>
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(listHewan)}">
+                <td colspan="9">Belum ada data hewan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

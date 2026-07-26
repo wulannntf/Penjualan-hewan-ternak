@@ -1,0 +1,86 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Data Penjualan</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+
+      <div class="sidebar">
+        <h2>🐄 Peternakan</h2>
+
+        <a href="/dashboard"> 🏠 Dashboard </a>
+
+        <a href="/pelanggan"> 👤 Data Pelanggan </a>
+
+        <a href="/hewan"> 🐄 Data Hewan </a>
+
+        <a href="/penjualan" class="active"> 💰 Penjualan </a>
+
+        <a href="/"> 🚪 Logout </a>
+      </div>
+
+      <!-- Content -->
+
+      <div class="content">
+        <h1>Data Penjualan</h1>
+
+        <a href="/penjualan/tambah" class="btn"> + Tambah Penjualan </a>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>NO</th>
+
+                <th>Tanggal</th>
+
+                <th>Pelanggan</th>
+
+                <th>Total Harga</th>
+
+                <th width="150">Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr th:each="p, status : ${listPenjualan}">
+                <td th:text="${status.count}"></td>
+
+                <td th:text="${p.tanggal}"></td>
+
+                <td th:text="${p.pelanggan.nama}"></td>
+
+                <td
+                  th:text="'Rp ' + ${#numbers.formatDecimal(p.totalHarga,0,
+                    'POINT',0,'COMMA')}"
+                ></td>
+
+                <td>
+                  <a
+                    class="btn btn-danger"
+                    th:href="@{'/penjualan/hapus/' + ${p.id}}"
+                    onclick="
+                      return confirm('Yakin ingin menghapus transaksi ini?');
+                    "
+                  >
+                    Hapus
+                  </a>
+                </td>
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(listPenjualan)}">
+                <td colspan="5">Belum ada data penjualan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

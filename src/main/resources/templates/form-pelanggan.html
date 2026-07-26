@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Form Pelanggan</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🐄 Peternakan</h2>
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/pelanggan" class="active">👤 Data Pelanggan</a>
+
+        <a href="/hewan">🐄 Data Hewan</a>
+
+        <a href="/penjualan">💰 Penjualan</a>
+
+        <a href="/">🚪 Logout</a>
+
+    </div>
+
+    <!-- Content -->
+
+    <div class="content">
+
+        <h1>Form Data Pelanggan</h1>
+
+        <div class="form-card">
+
+            <form
+                    th:action="@{/pelanggan/simpan}"
+                    th:object="${pelanggan}"
+                    method="post">
+
+                <input
+                        type="hidden"
+                        th:field="*{id}">
+
+                <label>Nama Pelanggan</label>
+
+                <input
+                        type="text"
+                        th:field="*{nama}"
+                        placeholder="Masukkan nama pelanggan"
+                        required>
+
+                <label>Alamat</label>
+
+                <textarea
+                        th:field="*{alamat}"
+                        placeholder="Masukkan alamat pelanggan"
+                        required>
+                </textarea>
+
+                <label>Nomor Handphone</label>
+
+                <input
+                        type="text"
+                        th:field="*{noHp}"
+                        placeholder="Masukkan nomor handphone"
+                        required>
+
+                <div class="button-group">
+
+                    <button type="submit">
+
+                        💾 Simpan
+
+                    </button>
+
+                    <a href="/pelanggan"
+                       class="btn btn-secondary">
+
+                        ← Kembali
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

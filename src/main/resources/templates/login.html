@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Login Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <!-- Panel Kiri -->
+
+        <div class="login-left">
+
+            <h1>🐄</h1>
+
+            <h1>Sistem Penjualan</h1>
+
+            <h1>Hewan Ternak</h1>
+
+            <br>
+
+            <p>
+                Aplikasi sederhana
+                untuk mengelola data pelanggan,
+                data hewan ternak,
+                serta transaksi penjualan.
+            </p>
+
+        </div>
+
+        <!-- Panel Kanan -->
+
+        <div class="login-right">
+
+            <h2>Login Admin</h2>
+
+            <form action="/login" method="post">
+
+                <label>Username</label>
+
+                <input
+                        type="text"
+                        name="username"
+                        placeholder="Masukkan Username"
+                        required>
+
+                <label>Password</label>
+
+                <input
+                        type="password"
+                        name="password"
+                        placeholder="Masukkan Password"
+                        required>
+
+                <button type="submit">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <p class="error"
+               th:text="${error}">
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

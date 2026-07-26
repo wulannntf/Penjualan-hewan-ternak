@@ -1,0 +1,151 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <h2>🐄 Peternakan</h2>
+
+        <a href="/dashboard" class="active">🏠 Dashboard</a>
+
+        <a href="/pelanggan">👤 Data Pelanggan</a>
+
+        <a href="/hewan">🐄 Data Hewan</a>
+
+        <a href="/penjualan">💰 Penjualan</a>
+
+        <a href="/">🚪 Logout</a>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <h1>Dashboard</h1>
+
+        <p class="subtitle">Selamat datang di Sistem Penjualan Hewan Ternak.</p>
+
+        <!-- ================= CARD ================= -->
+
+        <div class="dashboard">
+          <div class="card">
+            <h2>👤</h2>
+            <h2 th:text="${totalPelanggan}">0</h2>
+            <p>Total Pelanggan</p>
+          </div>
+
+          <div class="card">
+            <h2>🐄</h2>
+            <h2 th:text="${totalHewan}">0</h2>
+            <p>Total Hewan</p>
+          </div>
+
+          <div class="card">
+            <h2>🧾</h2>
+            <h2 th:text="${totalPenjualan}">0</h2>
+            <p>Total Penjualan</p>
+          </div>
+
+          <div class="card">
+            <h2>💰</h2>
+            <h2
+              th:text="'Rp ' + ${#numbers.formatDecimal(totalPendapatan,0,'POINT',0,'COMMA')}"
+            >
+              Rp 0
+            </h2>
+            <p>Total Pendapatan</p>
+          </div>
+        </div>
+
+        <!-- ================= GRAFIK ================= -->
+
+        <div class="chart-container">
+          <div class="chart-card">
+            <h3>Grafik Penjualan</h3>
+
+            <canvas id="lineChart"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h3>Grafik Hewan Terjual</h3>
+
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:inline="javascript">
+            // Data dari Controller
+      const bulan = [[${bulan}]];
+      const pendapatan = [[${jumlahPendapatan}]];
+      const hewan = [[${jumlahHewan}]];
+      
+      /* ===========================
+         GRAFIK GARIS
+      =========================== */
+
+            new Chart(document.getElementById("lineChart"), {
+              type: "line",
+
+              data: {
+                labels: bulan,
+
+                datasets: [
+                  {
+                    label: "Pendapatan",
+
+                    data: pendapatan,
+
+                    borderWidth: 3,
+
+                    fill: false,
+
+                    tension: 0.4,
+                  },
+                ],
+              },
+
+              options: {
+                responsive: true,
+
+                maintainAspectRatio: false,
+              },
+            });
+
+            /* ===========================
+         GRAFIK BATANG
+      =========================== */
+
+            new Chart(document.getElementById("barChart"), {
+              type: "bar",
+
+              data: {
+                labels: bulan,
+
+                datasets: [
+                  {
+                    label: "Hewa Terjual",
+
+                    data: hewan,
+
+                    borderWidth: 1,
+                  },
+                ],
+              },
+
+              options: {
+                responsive: true,
+
+                maintainAspectRatio: false,
+              },
+            });
+    </script>
+  </body>
+</html>
